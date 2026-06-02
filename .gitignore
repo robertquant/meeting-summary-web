@@ -1,0 +1,11 @@
+meeting-summary-web
+meeting-summary-web.log
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+*.test
+*.out
+go.work
+go.work.sum

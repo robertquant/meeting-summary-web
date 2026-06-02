@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>会议记录总结系统</title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header class="topbar">
+        <div>
+          <h1>会议记录总结系统</h1>
+          <p>上传会议文本，生成结构化纪要、结论、待办和风险清单</p>
+        </div>
+        <div id="serviceStatus" class="serviceStatus">检查中</div>
+      </header>
+
+      <section class="toolbar">
+        <label class="field">
+          <span>会议名称</span>
+          <input id="meetingName" placeholder="例如：项目周会" />
+        </label>
+        <label class="field">
+          <span>输出语言</span>
+          <select id="language">
+            <option value="zh">中文</option>
+            <option value="en">English</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>纪要详略</span>
+          <select id="detail">
+            <option value="standard">标准</option>
+            <option value="brief">简洁</option>
+            <option value="detailed">详细</option>
+          </select>
+        </label>
+        <button id="summarizeBtn" class="primary" type="button">生成纪要</button>
+        <button id="clearBtn" class="secondary" type="button">清空</button>
+        <button id="downloadBtn" class="secondary" type="button">下载</button>
+      </section>
+
+      <section class="workspace">
+        <article class="inputPane">
+          <div id="dropZone" class="dropZone">
+            <input id="fileInput" type="file" accept=".txt,.md,.markdown,.vtt,.rtf,.doc,.docx,text/plain,text/markdown,text/vtt,application/rtf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document" />
+            <strong>选择或拖入会议文档</strong>
+            <span>支持 .txt / .md / .vtt / .rtf / .doc / .docx，会自动提取文字</span>
+          </div>
+          <div class="paneHead">
+            <h2>会议原文</h2>
+            <span id="inputStats">0 字</span>
+          </div>
+          <textarea id="transcript" placeholder="粘贴会议转写、聊天记录或人工笔记..."></textarea>
+        </article>
+
+        <article class="outputPane">
+          <div class="paneHead">
+            <h2>生成结果</h2>
+            <span id="resultMeta">等待生成</span>
+          </div>
+          <div id="result" class="result empty">会议纪要会显示在这里</div>
+        </article>
+      </section>
+
+      <footer class="message" id="message"></footer>
+    </main>
+
+    <script src="/marked.min.js"></script>
+    <script src="/app.js"></script>
+  </body>
+</html>
